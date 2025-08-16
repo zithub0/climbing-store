@@ -1,0 +1,36 @@
+{
+  "name": "climbing-store",
+  "version": "1.0.0",
+  "description": "클라이밍 용품 판매 사이트",
+  "scripts": {
+    "dev": "./start-local.sh",
+    "build": "npm run build:backend && npm run build:frontend",
+    "build:backend": "cd backend && npm run build",
+    "build:frontend": "cd frontend && npm run build",
+    "start": "npm run start:backend & npm run start:frontend",
+    "start:backend": "cd backend && npm start",
+    "start:frontend": "cd frontend && npm start",
+    "test": "npm run test:backend && npm run test:frontend",
+    "test:backend": "cd backend && npm test",
+    "test:frontend": "cd frontend && npm test",
+    "lint": "npm run lint:backend && npm run lint:frontend",
+    "lint:backend": "cd backend && npm run lint",
+    "lint:frontend": "cd frontend && npm run lint",
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "clean": "rm -rf backend/node_modules frontend/node_modules backend/dist frontend/.next",
+    "setup": "cp .env.example .env && npm run install:all"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/climbing-store.git"
+  },
+  "keywords": [
+    "climbing",
+    "ecommerce",
+    "nextjs",
+    "express",
+    "typescript"
+  ],
+  "author": "ClimbStore Team",
+  "license": "MIT"
+}

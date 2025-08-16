@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧗‍♀️ ClimbStore - 클라이밍 용품 전문 쇼핑몰</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #e65100, #ff8a50);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .search-bar {
+            flex: 1;
+            max-width: 400px;
+            margin: 0 2rem;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+        }
+        
+        .nav-icons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .nav-icons button {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+        }
+        
+        .nav-icons button:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .nav-menu {
+            background: rgba(0,0,0,0.1);
+            padding: 0.75rem 0;
+            border-radius: 8px;
+        }
+        
+        .nav-menu ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+        
+        .nav-menu a:hover {
+            opacity: 0.8;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #e65100, #ff8a50);
+            color: white;
+            text-align: center;
+            padding: 4rem 0;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            background: white;
+            color: #e65100;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            margin: 0 0.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .categories {
+            padding: 4rem 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .category-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .category-card h3 {
+            color: #e65100;
+            margin-bottom: 0.5rem;
+        }
+        
+        .products {
+            padding: 4rem 0;
+            background: #f8f9fa;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .product-image {
+            height: 200px;
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-info h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-rating {
+            color: #ffc107;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+        
+        .price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #e65100;
+        }
+        
+        .footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+        
+        .status-info {
+            background: #e8f5e8;
+            border: 1px solid #c3e6c3;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        .status-info h3 {
+            color: #2e7d32;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="status-info">
+        <div class="container">
+            <h3>🎉 클라이밍 스토어 테스트 페이지</h3>
+            <p>백엔드 API: <strong>http://localhost:8000</strong> | 프론트엔드: <strong>http://localhost:3000</strong></p>
+            <p>현재 정적 HTML 버전으로 테스트 중입니다. Next.js 문제를 해결하는 동안 이 페이지로 UI를 확인할 수 있습니다.</p>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">🧗‍♀️ ClimbStore</div>
+                <div class="search-bar">
+                    <input type="text" placeholder="제품 검색...">
+                </div>
+                <div class="nav-icons">
+                    <button>❤️</button>
+                    <button class="cart-btn">🛍️</button>
+                    <button class="user-btn">👤</button>
+                </div>
+            </nav>
+            <div class="nav-menu">
+                <ul>
+                    <li><a href="#gear">등반 장비</a></li>
+                    <li><a href="#ropes">로프 & 확보장비</a></li>
+                    <li><a href="#indoor">인공암벽용품</a></li>
+                    <li><a href="#clothing">의류 & 액세서리</a></li>
+                    <li><a href="#deals">특가 상품</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>안전한 클라이밍을 위한<br>프리미엄 장비</h1>
+            <p>전문 클라이머들이 신뢰하는 브랜드들의 정품 장비를 만나보세요</p>
+            <a href="#products" class="btn">제품 둘러보기</a>
+            <a href="#safety" class="btn btn-outline">안전 가이드</a>
+        </div>
+    </section>
+
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">카테고리별 제품</h2>
+            <div class="category-grid">
+                <div class="category-card" id="gear">
+                    <div class="category-icon">🧗‍♀️</div>
+                    <h3>등반 장비</h3>
+                    <p>하네스, 헬멧, 클라이밍 슈즈</p>
+                </div>
+                <div class="category-card" id="ropes">
+                    <div class="category-icon">🪢</div>
+                    <h3>로프 & 확보장비</h3>
+                    <p>다이나믹 로프, 카라비너, 퀵드로우</p>
+                </div>
+                <div class="category-card" id="indoor">
+                    <div class="category-icon">🏔️</div>
+                    <h3>인공암벽용품</h3>
+                    <p>홀드, 매트, 초크</p>
+                </div>
+                <div class="category-card" id="clothing">
+                    <div class="category-icon">👕</div>
+                    <h3>의류 & 액세서리</h3>
+                    <p>클라이밍 전용 의류</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="products">
+        <div class="container">
+            <h2 class="section-title" id="products">인기 상품</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">🎽</div>
+                    <div class="product-info">
+                        <h3>Black Diamond Solution 하네스</h3>
+                        <div class="product-rating">⭐⭐⭐⭐⭐ (124)</div>
+                        <div class="product-price">
+                            <span class="price">89,000원</span>
+                            <button class="btn">장바구니</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🪢</div>
+                    <div class="product-info">
+                        <h3>Mammut 다이나믹 로프 9.5mm</h3>
+                        <div class="product-rating">⭐⭐⭐⭐⭐ (87)</div>
+                        <div class="product-price">
+                            <span class="price">189,000원</span>
+                            <button class="btn">장바구니</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">👟</div>
+                    <div class="product-info">
+                        <h3>La Sportiva 솔루션 클라이밍 슈즈</h3>
+                        <div class="product-rating">⭐⭐⭐⭐⭐ (203)</div>
+                        <div class="product-price">
+                            <span class="price">159,000원</span>
+                            <button class="btn">장바구니</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 ClimbStore. 안전하고 품질 좋은 클라이밍 장비를 제공합니다.</p>
+            <p>📞 1588-1234 | 📧 info@climbstore.co.kr</p>
+        </div>
+    </footer>
+
+    <script src="store.js"></script>
+</body>
+</html>
